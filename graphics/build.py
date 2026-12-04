@@ -631,10 +631,9 @@ def lanes(theme):
 if __name__ == "__main__":
     out = pathlib.Path(OUT)
     write(out / "hero.svg", hero())
-    for th in ("light", "dark"):
-        write(out / f"stats-{th}.svg", stats(th))
-        write(out / f"flow-{th}.svg", flow(th))
-        write(out / f"fake-{th}.svg", fake(th))
-        write(out / f"timeline-{th}.svg", timeline(th))
-        write(out / f"lanes-{th}.svg", lanes(th))
+    write_themed(out / "stats.svg", stats)
+    write_themed(out / "flow.svg", flow)
+    write_themed(out / "fake.svg", fake)
+    write_themed(out / "timeline.svg", timeline)
+    write_themed(out / "lanes.svg", lanes)
     print("wrote", sorted(p.name for p in out.glob("*.svg")))

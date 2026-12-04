@@ -6,10 +6,7 @@ This write-up is about one feature above all: **parents checking their kids in f
 
 > **Published as a write-up, with excerpts.** The club's code stays private, because it holds the club's accounts and its families' data. [excerpts/](excerpts/) has the check-in screen's rules, copied with every line unchanged, and 11 tests you can run with Node and nothing installed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/abenaki/raw/main/assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="43 days from first commit to the live site. 780 pull requests, 770 merged. 1,243 changes, all but 6 co-written with Claude. 540 automated tests, run offline in 8 seconds. 4 digits: all a parent types to check in." width="100%">
-</picture>
+<img src="assets/stats.svg" alt="43 days from first commit to the live site. 780 pull requests, 770 merged. 1,243 changes, all but 6 co-written with Claude. 540 automated tests, run offline in 8 seconds. 4 digits: all a parent types to check in." width="100%">
 
 <details>
 <summary><b>The systems, and the rest of the numbers</b></summary>
@@ -34,10 +31,7 @@ The fix had to work for a parent standing in a cold parking lot with a phone, an
 
 ## Parent check-in
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/abenaki/raw/main/assets/flow-dark.svg">
-  <img src="assets/flow-light.svg" alt="Parent check-in in five steps, with invented skiers. 1, scan the sign: a QR code on the hill opens the check-in page. 2, four digits: the last four digits of a phone the club has for the family; no sign-in. 3, tick who's skiing: the family's skiers come up already ticked. 4, show the screen: the confirmation in today's colour and word, breathing, the clock ticking. 5, get the pass: the desk's screen shows today's word, the desk matches it and hands over a paper day pass. From the second day the phone remembers the family for the season, so the scan opens straight on step 3." width="100%">
-</picture>
+<img src="assets/flow.svg" alt="Parent check-in in five steps, with invented skiers. 1, scan the sign: a QR code on the hill opens the check-in page. 2, four digits: the last four digits of a phone the club has for the family; no sign-in. 3, tick who's skiing: the family's skiers come up already ticked. 4, show the screen: the confirmation in today's colour and word, breathing, the clock ticking. 5, get the pass: the desk's screen shows today's word, the desk matches it and hands over a paper day pass. From the second day the phone remembers the family for the season, so the scan opens straight on step 3." width="100%">
 
 A parent scans the code on the hill, types the last four digits of a phone the club has for the family, and sees their skiers already ticked. One press of **Check in** and the phone shows a confirmation to hold up at the desk. From the second day, the phone remembers the family for the season, so the scan opens straight on the skiers.
 
@@ -51,10 +45,7 @@ The desk has its own page: today's date and today's word in large type, every ch
 
 ## Hard to fake, without a scanner
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/abenaki/raw/main/assets/fake-dark.svg">
-  <img src="assets/fake-light.svg" alt="Hard to fake. Left: the thirteen day words and colours, one a day, none of them red. Right: one three-second breath of the band on a Summit day, from blue to white and back, as nine frames and a chart of contrast: white text reads on blue and fades as the band whitens, black text does the reverse, and what the band shows switches between them where both read equally, so it never drops below 4.5 to 1. Below: a live clock, good for one hour on the database's clock, one check-in a day, and an old screen reads Not today's check-in." width="100%">
-</picture>
+<img src="assets/fake.svg" alt="Hard to fake. Left: the thirteen day words and colours, one a day, none of them red. Right: one three-second breath of the band on a Summit day, from blue to white and back, as nine frames and a chart of contrast: white text reads on blue and fades as the band whitens, black text does the reverse, and what the band shows switches between them where both read equally, so it never drops below 4.5 to 1. Below: a live clock, good for one hour on the database's clock, one check-in a day, and an old screen reads Not today's check-in." width="100%">
 
 A confirmation on a phone is easy to screenshot and pass around. Making the desk scan something would have slowed the line down again, so the screen itself has to look alive. My brief on 7 November: "visually clear that the user is presenting a bonafide check in and not a screen shot."
 
@@ -68,10 +59,7 @@ The day words, the breathing band and the codes are in [the excerpts](excerpts/)
 
 ## How it grew
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/abenaki/raw/main/assets/timeline-dark.svg">
-  <img src="assets/timeline-light.svg" alt="How parent check-in grew. 2 November, first version: four digits, ticked skiers, the confirmation, the desk's log and guessing limits. 3 November, hardened: no red, with thirteen new words; the QR code's logo cut to 45 percent after 23 of 301 test codes failed to scan. 7 November, harder to fake: the band breathes, and a check-in is good for an hour, said before the press. 11 November, reused: volunteers check themselves in with the same four digits, on their own door. 24 to 28 November, made a product: ported into Base Lodge as an add-on." width="100%">
-</picture>
+<img src="assets/timeline.svg" alt="How parent check-in grew. 2 November, first version: four digits, ticked skiers, the confirmation, the desk's log and guessing limits. 3 November, hardened: no red, with thirteen new words; the QR code's logo cut to 45 percent after 23 of 301 test codes failed to scan. 7 November, harder to fake: the band breathes, and a check-in is good for an hour, said before the press. 11 November, reused: volunteers check themselves in with the same four digits, on their own door. 24 to 28 November, made a product: ported into Base Lodge as an add-on." width="100%">
 
 The first version went live on 2 November with the desk's log and the guessing limits. Over the next nine days, using it for real changed it:
 
@@ -84,10 +72,7 @@ On 11 November the volunteers' own check-in started reusing the same four-digit 
 
 ## How I build with coding agents
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/ryanjoconnor/abenaki/raw/main/assets/lanes-dark.svg">
-  <img src="assets/lanes-light.svg" alt="How I build with agents: many sessions at once, one gate to the live site. Me: what to build, what it must refuse and why, in my own words, dated. That feeds the rulebook: a short file every session reads, under 200 lines, and 23 rules files, each loaded only for the code it covers. Four lanes run at once, each a coding session in its own copy of the code, each ending in a pull request; a lane check refuses two open pull requests that touch the same file. All pass one gate: lint and 540 tests, a production build, every outside link checked, current with main, and no bypass for anyone. Then the live site deploys on merge. When something goes wrong, a new rule is written, dated, and goes back into the rulebook." width="100%">
-</picture>
+<img src="assets/lanes.svg" alt="How I build with agents: many sessions at once, one gate to the live site. Me: what to build, what it must refuse and why, in my own words, dated. That feeds the rulebook: a short file every session reads, under 200 lines, and 23 rules files, each loaded only for the code it covers. Four lanes run at once, each a coding session in its own copy of the code, each ending in a pull request; a lane check refuses two open pull requests that touch the same file. All pass one gate: lint and 540 tests, a production build, every outside link checked, current with main, and no bypass for anyone. Then the live site deploys on merge. When something goes wrong, a new rule is written, dated, and goes back into the rulebook." width="100%">
 
 I am not an engineer by training. My part is deciding: what the club needs, what the site must refuse, and which trade-off wins when two good ideas collide. The agents' part is everything else, and the system around them is what makes that safe at this speed.
 
