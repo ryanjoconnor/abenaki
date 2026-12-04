@@ -603,8 +603,10 @@ def lanes(theme):
     lit = ["<g class='lit'>"]
     T = 6.0
     for i, y in enumerate(lys):
-        d = f"M{lx0 + 8} {y} H{lx1 - 72} M{lx1} {y} C{lx1 + 24} {y} {lx1 + 20} 315 {lx1 + 44} 315 H{vx - 8}"
-        p0 = f"M{lx0 + 8} {y} H{lx1} C{lx1 + 24} {y} {lx1 + 20} 315 {lx1 + 44} 315 H{vx - 8}"
+        # Each run of the path is open space. The moves in between (M) are instant, so the dot hops over
+        # the lane's own words, the PR pill and the gate's list instead of sliding across their text.
+        p0 = (f"M300 391 C326 391 326 {y} {lx0} {y} M596 {y} H{lx1 - 82} "
+              f"M{lx1} {y} C{lx1 + 24} {y} {lx1 + 20} 315 {gx} 315 M{gx + gw} 315 H{vx - 8}")
         off = i * 1.5
         lit.append(f"<circle r='6' fill='{RED}' opacity='0'><animateMotion dur='{T}s' begin='-{off}s' repeatCount='indefinite' path='{p0}'/>"
                    f"<animate attributeName='opacity' dur='{T}s' begin='-{off}s' repeatCount='indefinite' values='0;1;1;0' keyTimes='0;.08;.9;1'/></circle>")
