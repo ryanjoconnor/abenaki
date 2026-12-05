@@ -216,7 +216,7 @@ def hero():
         b.append(text(cx, ty + 5, head, size=17, weight=700, fill=PAPER))
         b.append(lines(cx, ty + 27, sub, size=14.5, lh=19, weight=500, fill=PAPER, opacity=.66))
     return agent_hero(card=NIGHT, eyebrow_fill=YELLOW, eyebrow="BUILT WITH CODING AGENTS", label="SKI CLUB", name="Abenaki",
-                      subtitle=["A real ski club runs on it.", "I built it with coding agents."], numeral="06",
+                      subtitle=["A real ski club runs on it.", "I built it with coding agents."],
                       right="\n".join(b), css=css,
                       title="Abenaki: a real ski club runs on it, and I built it with coding agents",
                       desc="On the right, a phone shows a parent's check-in confirmation as the club's site draws it, with invented "
