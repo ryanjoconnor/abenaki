@@ -231,19 +231,6 @@ def hero():
 
 # ---------------------------------------------------------------- stats
 
-def stats(theme):
-    return stat_strip(theme, [
-        ("43", " days", ["from first commit to", "the live site"]),
-        ("780", None, ["pull requests,", "770 merged"]),
-        ("1,243", None, ["changes, all but 6", "co-written with Claude"]),
-        ("540", None, ["automated tests, run", "offline in 8 seconds"]),
-        ("4", None, ["digits: all a parent", "types to check in"]),
-    ], title="Abenaki at a glance",
-        desc="43 days from first commit to the live site. 780 pull requests, 770 merged. 1,243 changes, all but 6 co-written "
-             "with Claude. 540 automated tests, run offline in 8 seconds. 4 digits: all a parent types to check in.")
-
-
-# ---------------------------------------------------------------- the mini screens
 
 def club_header(w, title="Check in", s=1.0):
     return (f"<rect width='{w}' height='{86 * s}' fill='{NIGHT}'/>"
@@ -631,7 +618,6 @@ def lanes(theme):
 if __name__ == "__main__":
     out = pathlib.Path(OUT)
     write(out / "hero.svg", hero())
-    write_themed(out / "stats.svg", stats)
     write_themed(out / "flow.svg", flow)
     write_themed(out / "fake.svg", fake)
     write_themed(out / "timeline.svg", timeline)

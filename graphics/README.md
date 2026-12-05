@@ -12,7 +12,7 @@ It rewrites everything in `assets/`.
 
 | File | What it is |
 |---|---|
-| `kit.py` | The shared drawing kit: colors, type, the header card, the stat strip. The same file in every case study. |
+| `kit.py` | The shared drawing kit: colors, type, the header card. The same file in every case study. |
 | `build.py` | This repo's graphics. Its `pulse_steps` is a line-for-line port of `pulseSteps` in [excerpts/pass-rules.ts](../excerpts/pass-rules.ts), checked to give the site's keyframes exactly, so the band in these pictures breathes as the real one does. |
 | `hanken-latin.woff2` | The typeface, Hanken Grotesk, embedded in each SVG so it renders the same everywhere. |
 | `OFL.txt` | The typeface's license, the SIL Open Font License. |

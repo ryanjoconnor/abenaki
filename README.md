@@ -6,10 +6,8 @@ This write-up is about one feature above all: **parents checking their kids in f
 
 > **Published as a write-up, with excerpts.** The club's code stays private, because it holds the club's accounts and its families' data. [excerpts/](excerpts/) has the check-in screen's rules, copied with every line unchanged, and 11 tests you can run with Node and nothing installed.
 
-<img src="assets/stats.svg" alt="43 days from first commit to the live site. 780 pull requests, 770 merged. 1,243 changes, all but 6 co-written with Claude. 540 automated tests, run offline in 8 seconds. 4 digits: all a parent types to check in." width="100%">
-
 <details>
-<summary><b>The systems, and the rest of the numbers</b></summary>
+<summary><b>The systems, and the details</b></summary>
 
 | | |
 |---|---|
